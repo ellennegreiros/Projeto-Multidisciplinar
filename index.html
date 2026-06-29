@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rede Raízes do Nordeste</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+</style>
+
+</head>
+
+<body class="bg-stone-50/60 text-stone-800 min-h-screen flex flex-col">
+
+
+
+<nav class="bg-white border-b border-stone-100 sticky top-0 z-50">
+
+<div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+
+<div class="flex flex-col cursor-pointer select-none" onclick="navigateTo('home')">
+
+<span class="font-bold text-xl tracking-tight text-amber-700">Rede Raízes</span>
+
+<span class="text-xs font-semibold text-stone-500 uppercase tracking-widest -mt-1">do Nordeste</span>
+
+</div>
+
+
+
+<div class="hidden md:flex space-x-8 font-medium text-stone-600">
+
+<button onclick="navigateTo('home')" class="hover:text-amber-600 transition">Início</button>
+
+<button onclick="navigateTo('menu')" class="hover:text-amber-600 transition">Cardápio</button>
+
+<button onclick="navigateTo('unidades')" class="hover:text-amber-600 transition">Unidades</button>
+
+<button onclick="navigateTo('fidelidade')" class="hover:text-amber-600 transition">Fidelidade</button>
+
+</div>
+
+
+
+<div class="flex items-center space-x-4">
+
+<button onclick="navigateTo('cart')" class="relative p-2.5 text-stone-700 hover:text-amber-600 transition bg-stone-100 rounded-full">
+
+<i data-lucide="shopping-cart" class="w-5 h-5"></i>
+
+<span id="nav-cart-count" class="absolute -top-1 -right-1 bg-amber-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+
+</button>
+
+<button onclick="navigateTo('login')" class="bg-amber-600 text-white px-5 py-2 rounded-full font-medium hover:bg-amber-700 transition flex items-center gap-2">
+
+<i data-lucide="user" class="w-4 h-4"></i> Entrar
+
+</button>
+
+</div>
+
+</div>
+
+</nav>
+
+
+
+<main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+
+
+
+<section id="view-home" class="space-y-12">
+
+<div class="bg-gradient-to-br from-amber-600 to-orange-600 rounded-3xl overflow-hidden text-white p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+
+<div class="space-y-6 max-w-lg">
+
+<h1 class="text-4xl md:text-5xl font-extrabold leading-tight">O verdadeiro sabor do Nordeste, na sua casa!</h1>
+
+<p class="text-amber-100 text-lg font-light">Peça seus pratos favoritos com rapidez, segurança e o tempero que você já conhece.</p>
+
+<button onclick="navigateTo('menu')" class="bg-white text-orange-600 font-bold px-8 py-3.5 rounded-xl hover:bg-amber-50 transition flex items-center gap-2">
+
+Ver Cardápio <i data-lucide="arrow-right" class="w-5 h-5"></i>
+
+</button>
+
+</div>
+
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="Culinária Nordestina" class="w-full md:w-1/2 h-64 md:h-80 object-cover rounded-2xl shadow-inner">
+
+</div>
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+<div onclick="navigateTo('unidades')" class="bg-white p-6 rounded-2xl border border-stone-100 flex flex-col items-center text-center cursor-pointer hover:border-amber-400 transition group">
+
+<div class="p-3 bg-amber-50 text-amber-700 rounded-full mb-4 group-hover:bg-amber-600 group-hover:text-white transition"><i data-lucide="map-pin" class="w-6 h-6"></i></div>
+
+<h3 class="font-bold text-lg mb-1">Escolher Unidade</h3>
+
+<p class="text-stone-500 text-sm">Consulte horários de funcionamento e taxas da sua região.</p>
+
+</div>
+
+<div onclick="navigateTo('fidelidade')" class="bg-white p-6 rounded-2xl border border-stone-100 flex flex-col items-center text-center cursor-pointer hover:border-amber-400 transition group">
+
+<div class="p-3 bg-amber-50 text-amber-700 rounded-full mb-4 group-hover:bg-amber-600 group-hover:text-white transition"><i data-lucide="award" class="w-6 h-6"></i></div>
+
+<h3 class="font-bold text-lg mb-1">Programa Fidelidade</h3>
+
+<p class="text-stone-500 text-sm">Acumule pontos a cada pedido e troque por recompensas.</p>
+
+</div>
+
+<div class="bg-white p-6 rounded-2xl border border-stone-100 flex flex-col items-center text-center">
+
+<div class="p-3 bg-amber-50 text-amber-700 rounded-full mb-4"><i data-lucide="truck" class="w-6 h-6"></i></div>
+
+<h3 class="font-bold text-lg mb-1">Entrega Rápida</h3>
+
+<p class="text-stone-500 text-sm">Pratos bem embalados que chegam quentinhos até você.</p>
+
+</div>
+
+</div>
+
+
+
+<div>
+
+<div class="flex justify-between items-center mb-6">
+
+<h2 class="text-2xl font-bold text-stone-800 flex items-center gap-2"><i data-lucide="sparkles" class="text-amber-600 w-5 h-5"></i> Promos de Hoje</h2>
+
+<button onclick="navigateTo('menu')" class="text-amber-700 font-semibold flex items-center gap-1 hover:underline text-sm">Ver Tudo <i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="shelf-promos"></div>
+
+</div>
+
+</section>
+
+
+
+<section id="view-menu" class="hidden space-y-8">
+
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+
+<h2 class="text-3xl font-bold text-stone-800">Nosso Cardápio</h2>
+
+<div class="relative w-full md:w-80">
+
+<input type="text" placeholder="Buscar no cardápio..." class="w-full bg-white border border-stone-200 pl-10 pr-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-amber-500 transition">
+
+<i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5"></i>
+
+</div>
+
+</div>
+
+
+
+<div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+
+<button onclick="filterMenu('TUDO')" class="tab-filter bg-amber-600 text-white font-medium px-5 py-2 rounded-xl text-sm transition whitespace-nowrap shadow-sm">TUDO</button>
+
+<button onclick="filterMenu('COMBOS')" class="tab-filter bg-white hover:bg-stone-50 text-stone-600 border border-stone-200 font-medium px-5 py-2 rounded-xl text-sm transition whitespace-nowrap">COMBOS</button>
+
+<button onclick="filterMenu('PRATOS')" class="tab-filter bg-white hover:bg-stone-50 text-stone-600 border border-stone-200 font-medium px-5 py-2 rounded-xl text-sm transition whitespace-nowrap">PRATOS</button>
+
+<button onclick="filterMenu('BEBIDAS')" class="tab-filter bg-white hover:bg-stone-50 text-stone-600 border border-stone-200 font-medium px-5 py-2 rounded-xl text-sm transition whitespace-nowrap">BEBIDAS</button>
+
+<button onclick="filterMenu('SOBREMESAS')" class="tab-filter bg-white hover:bg-stone-50 text-stone-600 border border-stone-200 font-medium px-5 py-2 rounded-xl text-sm transition whitespace-nowrap">SOBREMESAS</button>
+
+</div>
+
+
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="shelf-menu"></div>
+
+</section>
+
+
+
+<section id="view-unidades" class="hidden space-y-6">
+
+<div>
+
+<h2 class="text-3xl font-bold text-stone-800">Nossas Casas</h2>
+
+<p class="text-stone-500 text-sm mt-1">Encontre a cozinha mais próxima de você.</p>
+
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="shelf-unidades"></div>
+
+</section>
+
+
+
+<section id="view-fidelidade" class="hidden space-y-8 max-w-4xl mx-auto">
+
+<div class="bg-gradient-to-r from-stone-800 to-stone-900 rounded-3xl p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+
+<div class="space-y-3">
+
+<span class="bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-amber-500/30">Clube Raízes</span>
+
+<h2 class="text-3xl font-bold">Seus Pontos Atuais</h2>
+
+<p class="text-stone-300 text-sm max-w-sm font-light">Eles valem muito! Junte pontos comprando pelo app e resgate pratos ou cortesias exclusivas.</p>
+
+</div>
+
+<div class="bg-stone-800 border border-stone-700 px-8 py-6 rounded-2xl text-center min-w-[200px]">
+
+<span class="text-xs uppercase tracking-wider text-stone-400 font-medium">Saldo</span>
+
+<div class="text-5xl font-extrabold my-1 text-amber-500">0</div>
+
+<span class="text-xs text-stone-400">Pontos válidos</span>
+
+</div>
+
+</div>
+
+
+
+<div class="space-y-6">
+
+<h3 class="text-xl font-bold text-stone-800 flex items-center gap-2"><i data-lucide="gift" class="text-amber-600"></i> Prêmios para Resgate</h3>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="shelf-rewards"></div>
+
+</div>
+
+</section>
+
+
+
+<section id="view-cart" class="hidden max-w-4xl mx-auto">
+
+<h2 class="text-3xl font-bold mb-8 text-stone-800">Meu Carrinho</h2>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+<div class="lg:col-span-2 space-y-4" id="cart-list"></div>
+
+
+
+<div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm space-y-4 h-fit">
+
+<h3 class="font-bold text-lg border-b pb-3">Resumo</h3>
+
+<div class="flex justify-between text-stone-600 text-sm">
+
+<span>Produtos</span>
+
+<span id="summary-subtotal">R$ 0,00</span>
+
+</div>
+
+<div class="flex justify-between text-stone-600 text-sm">
+
+<span>Entrega</span>
+
+<span id="summary-delivery">R$ 3,00</span>
+
+</div>
+
+<hr class="border-stone-100">
+
+<div class="flex justify-between font-bold text-stone-800 text-lg">
+
+<span>Total</span>
+
+<span id="summary-total">R$ 3,00</span>
+
+</div>
+
+<button onclick="executeCheckout()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 rounded-xl transition block text-center mt-4 tracking-wide text-sm">
+
+FINALIZAR PEDIDO
+
+</button>
+
+<button onclick="navigateTo('menu')" class="w-full text-stone-500 font-medium py-2 text-center text-sm hover:text-amber-700 transition">
+
+Continuar comprando
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section id="view-status" class="hidden max-w-xl mx-auto bg-white p-8 rounded-3xl border border-stone-100 shadow-sm space-y-6">
+
+<div class="text-center space-y-2">
+
+<span class="bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full" id="order-badge">PREPARANDO SEU PRATO</span>
+
+<h2 class="text-2xl font-bold text-stone-800">Pedido #0905</h2>
+
+<p class="text-stone-400 text-xs" id="live-timestamp">Acompanhando em tempo real</p>
+
+</div>
+
+
+
+<div class="relative pl-6 border-l-2 border-amber-500 space-y-6 text-sm">
+
+<div>
+
+<div class="absolute -left-[7px] bg-amber-500 rounded-full w-3 h-3"></div>
+
+<p class="font-semibold text-stone-800">Pedido Recebido</p>
+
+<p class="text-stone-400 text-xs">Confirmado pela cozinha</p>
+
+</div>
+
+<div>
+
+<div class="absolute -left-[7px] bg-amber-500 rounded-full w-3 h-3"></div>
+
+<p class="font-semibold text-stone-800">Em Preparação</p>
+
+<p class="text-stone-400 text-xs">Seu prato está sendo feito agora com ingredientes frescos</p>
+
+</div>
+
+<div class="opacity-40">
+
+<div class="absolute -left-[7px] bg-stone-300 rounded-full w-3 h-3"></div>
+
+<p class="font-semibold text-stone-800">Rota de Entrega</p>
+
+<p class="text-stone-400 text-xs">Aguardando o entregador</p>
+
+</div>
+
+</div>
+
+
+
+<hr class="border-stone-100">
+
+<div class="space-y-2 text-sm text-stone-600">
+
+<p class="font-bold text-stone-800">Dados da Entrega</p>
+
+<p><span class="font-medium text-stone-400">Local:</span> Rua Alberto do Canto, 733</p>
+
+<p><span class="font-medium text-stone-400">Modalidade:</span> Delivery Padrão</p>
+
+</div>
+
+
+
+<button class="w-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+
+<i data-lucide="message-square" class="w-4 h-4"></i> Precisa de ajuda? Fale conosco
+
+</button>
+
+</section>
+
+
+
+<section id="view-login" class="hidden max-w-md mx-auto bg-white p-8 rounded-3xl border border-stone-100 shadow-sm space-y-6">
+
+<div class="text-center space-y-2">
+
+<h2 class="text-2xl font-bold text-stone-800">Que bom ver você!</h2>
+
+<p class="text-stone-500 text-sm">Acesse sua conta para gerenciar seus pedidos e pontos.</p>
+
+</div>
+
+
+
+<div class="space-y-4">
+
+<div>
+
+<label class="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1">E-mail</label>
+
+<input type="email" placeholder="nome@exemplo.com" class="w-full bg-stone-50 border border-stone-200 px-4 py-3 rounded-xl text-sm focus:outline-none focus:border-amber-500 transition">
+
+</div>
+
+<div>
+
+<div class="flex justify-between mb-1">
+
+<label class="block text-xs font-semibold text-stone-500 uppercase tracking-wider">Senha</label>
+
+<a href="#" class="text-xs text-amber-700 hover:underline">Esqueci a senha</a>
+
+</div>
+
+<input type="password" placeholder="Sua senha secreta" class="w-full bg-stone-50 border border-stone-200 px-4 py-3 rounded-xl text-sm focus:outline-none focus:border-amber-500 transition">
+
+</div>
+
+</div>
+
+
+
+<div class="space-y-3 pt-2">
+
+<button onclick="navigateTo('home')" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3.5 rounded-xl transition text-sm">ENTRAR</button>
+
+<button onclick="navigateTo('home')" class="w-full bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+
+<img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-4 h-4" alt="Google"> Conectar com Google
+
+</button>
+
+</div>
+
+</section>
+
+
+
+</main>
+
+
+
+<footer class="bg-stone-900 text-stone-400 text-xs py-6 mt-12 border-t border-stone-800">
+
+<div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+
+<p>Sua Privacidade é Importante. Tratamos os seus dados com segurança conforme as diretrizes da LGPD. <a href="#" class="text-amber-500 underline hover:text-amber-400">Saber mais</a></p>
+
+<p>&copy; 2026 Rede Raízes do Nordeste.</p>
+
+</div>
+
+</footer>
+
+
+
+<script>
+
+
+
+
+
+// DATA OBJECTS MANTIDOS LIMPOS E EDITÁVEIS
+
+const CATALOG = [
+
+{ id: 1, name: 'Hambúrguer Nordestino', price: 25.90, desc: 'Pão artesanal caseiro, blend bovino, queijo coalho tostado e toque especial de baião.', category: 'PRATOS', isPromo: true, img: 'hamburguer.png' },
+
+{ id: 2, name: 'Suco Natural Regional', price: 7.90, desc: 'Fruta fresca colhida da estação da nossa terra, servido trincando de gelado.', category: 'BEBIDAS', isPromo: true, img: 'suco.png' },
+
+{ id: 3, name: 'Acarajé Tradicional', price: 22.90, desc: 'Bolinho de feijão-fradinho frito no autêntico azeite de dendê, recheado com vatapá cremoso, camarão seco e vinagrete.', category: 'PRATOS', isPromo: true, img: 'acaraje.png'},
+
+{ id: 4, name: 'Tapioca de Carne de Sol', price: 17.00, desc: 'Massa fininha e crocante recheada com queijo coalho ralado, carne de sol desfiada e bastante manteiga de garrafa.', category: 'PRATOS', isPromo: true, img: 'tapioca.png' },
+
+{ id: 5, name: 'Combo Sertanejo Completo', price: 35.90, desc: 'Arroz de leite quentinho, feijão de corda verde, carne de sol acebolada na chapa e macaxeira frita macia.', category: 'COMBOS', isPromo: false, img: 'combo sertanejo.png' },
+
+{ id: 6, name: 'Bolo de Rolo Pernambucano', price: 12.90, desc: 'Sobremesa clássica e delicada, com camadas ultra finas e recheio de goiabada artesanal derretida.', category: 'SOBREMESAS', isPromo: false, img: 'boloderolo.png' }
+
+];
+
+
+
+const LOCATIONS = [
+
+{ name: 'Casa Matriz - Centro', address: 'Av. Borges de Medeiros, 1020 - Porto Alegre - Centro', hours: '11h às 23h', fee: 5.00, img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=400&q=80' },
+
+{ name: 'Casa Praia - Poa ZN', address: 'Av. Bernardino Silveira Bittencour, 450 - Porto Alegre - ZN', hours: '12h às 00h', fee: 7.50, img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80' }
+
+];
+
+
+
+const REWARDS = [
+
+{ name: 'Suco Regional Copo Grande', points: 50, img: 'suco.png' },
+
+{ name: 'Tapioca', points: 10, img: 'tapioca.png' },
+
+{ name: 'Hambúrguer Nordestino', points: 150, img: 'hamburguer.png' }
+
+];
+
+
+
+let userCart = [];
+
+
+
+function navigateTo(targetView) {
+
+const sections = ['home', 'menu', 'unidades', 'fidelidade', 'cart', 'status', 'login'];
+
+sections.forEach(sec => {
+
+const element = document.getElementById(`view-${sec}`);
+
+if (element) element.classList.add('hidden');
+
+});
+
+
+
+const targeted = document.getElementById(`view-${targetView}`);
+
+if (targeted) targeted.classList.remove('hidden');
+
+window.scrollTo({ top: 0, behavior: 'smooth' });
+
+}
+
+
+
+function buildProductCard(item) {
+
+const card = document.createElement('div');
+
+card.className = "bg-white rounded-2xl overflow-hidden border border-stone-100 flex flex-col justify-between hover:shadow-sm transition";
+
+card.innerHTML = `
+
+<div>
+
+<div class="h-44 overflow-hidden relative bg-stone-100">
+
+<img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">
+
+${item.isPromo ? '<span class="absolute top-3 left-3 bg-orange-600 text-white font-bold text-[10px] tracking-wider px-2 py-0.5 rounded-md uppercase">Promo</span>' : ''}
+
+</div>
+
+<div class="p-5 space-y-1">
+
+<h4 class="font-bold text-stone-800 text-base">${item.name}</h4>
+
+<p class="text-stone-400 text-xs leading-relaxed line-clamp-2">${item.desc}</p>
+
+</div>
+
+</div>
+
+<div class="p-5 pt-0 flex justify-between items-center">
+
+<span class="font-bold text-lg text-amber-700">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
+
+<button onclick="addProductToCart(${item.id})" class="bg-stone-100 hover:bg-amber-600 hover:text-white font-bold px-4 py-2 rounded-xl text-xs transition uppercase tracking-wider flex items-center gap-1">
+
+<i data-lucide="plus" class="w-3.5 h-3.5"></i> Adicionar
+
+</button>
+
+</div>
+
+`;
+
+return card;
+
+}
+
+
+
+function renderCatalog(filter = 'TUDO') {
+
+const menuContainer = document.getElementById('shelf-menu');
+
+const promoContainer = document.getElementById('shelf-promos');
+
+
+
+if (menuContainer) {
+
+menuContainer.innerHTML = '';
+
+const filtered = filter === 'TUDO' ? CATALOG : CATALOG.filter(p => p.category === filter);
+
+filtered.forEach(item => menuContainer.appendChild(buildProductCard(item)));
+
+}
+
+
+
+if (promoContainer && filter === 'TUDO') {
+
+promoContainer.innerHTML = '';
+
+CATALOG.filter(p => p.isPromo).forEach(item => promoContainer.appendChild(buildProductCard(item)));
+
+}
+
+lucide.createIcons();
+
+}
+
+
+
+function filterMenu(categoryName) {
+
+document.querySelectorAll('.tab-filter').forEach(btn => {
+
+const match = btn.innerText === categoryName;
+
+btn.className = match
+
+? "tab-filter bg-amber-600 text-white font-medium px-5 py-2 rounded-xl text-sm transition whitespace-nowrap"
+
+: "tab-filter bg-white hover:bg-stone-50 text-stone-600 border border-stone-200 font-medium px-5 py-2 rounded-xl text-sm transition whitespace-nowrap";
+
+});
+
+renderCatalog(categoryName);
+
+}
+
+
+
+function renderStaticViews() {
+
+const unitsContainer = document.getElementById('shelf-unidades');
+
+if (unitsContainer) {
+
+unitsContainer.innerHTML = LOCATIONS.map(loc => `
+
+<div class="bg-white border border-stone-100 rounded-2xl overflow-hidden flex flex-col sm:flex-row">
+
+<img src="${loc.img}" alt="${loc.name}" class="w-full sm:w-36 h-36 object-cover bg-stone-100">
+
+<div class="p-5 flex flex-col justify-between">
+
+<div class="space-y-1">
+
+<h4 class="font-bold text-stone-800 text-base">${loc.name}</h4>
+
+<p class="text-stone-500 text-xs flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${loc.address}</p>
+
+<p class="text-stone-500 text-xs flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${loc.hours}</p>
+
+</div>
+
+<span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-1 rounded w-fit mt-2">Taxa Balcão: R$ ${loc.fee.toFixed(2)}</span>
+
+</div>
+
+</div>
+
+`).join('');
+
+}
+
+
+
+const rewardsContainer = document.getElementById('shelf-rewards');
+
+if (rewardsContainer) {
+
+rewardsContainer.innerHTML = REWARDS.map(rew => `
+
+<div class="bg-white border border-stone-100 rounded-2xl overflow-hidden flex flex-col justify-between">
+
+<div>
+
+<img src="${rew.img}" alt="${rew.name}" class="w-full h-36 object-cover bg-stone-100">
+
+<div class="p-4 space-y-1">
+
+<h4 class="font-bold text-stone-800 text-sm">${rew.name}</h4>
+
+<p class="text-xs text-amber-600 font-bold uppercase tracking-wider">${rew.points} Pontos Requeridos</p>
+
+</div>
+
+</div>
+
+<div class="p-4 pt-0">
+
+<button class="w-full bg-stone-50 hover:bg-amber-600 hover:text-white transition text-stone-600 text-xs font-bold py-2 rounded-xl">RESGATAR CORTESIA</button>
+
+</div>
+
+</div>
+
+`).join('');
+
+}
+
+lucide.createIcons();
+
+}
+
+
+
+function addProductToCart(id) {
+
+const product = CATALOG.find(p => p.id === id);
+
+const existing = userCart.find(c => c.id === id);
+
+if (existing) {
+
+existing.qty++;
+
+} else {
+
+userCart.push({ ...product, qty: 1 });
+
+}
+
+updateCartState();
+
+}
+
+
+
+function changeCartQty(id, modifier) {
+
+const match = userCart.find(c => c.id === id);
+
+if (match) {
+
+match.qty += modifier;
+
+if (match.qty <= 0) {
+
+userCart = userCart.filter(c => c.id !== id);
+
+}
+
+}
+
+updateCartState();
+
+}
+
+
+
+function updateCartState() {
+
+const currentTotalItems = userCart.reduce((total, item) => total + item.qty, 0);
+
+document.getElementById('nav-cart-count').innerText = currentTotalItems;
+
+
+
+const listContainer = document.getElementById('cart-list');
+
+if (!listContainer) return;
+
+
+
+if (userCart.length === 0) {
+
+listContainer.innerHTML = `
+
+<div class="text-center py-12 bg-white rounded-2xl border border-stone-100 space-y-3">
+
+<i data-lucide="shopping-bag" class="w-8 h-8 text-stone-300 mx-auto"></i>
+
+<p class="text-stone-400 text-sm">Seu carrinho está vazio no momento.</p>
+
+</div>`;
+
+document.getElementById('summary-subtotal').innerText = 'R$ 0,00';
+
+document.getElementById('summary-total').innerText = 'R$ 3,00';
+
+lucide.createIcons();
+
+return;
+
+}
+
+
+
+let computedSubtotal = 0;
+
+listContainer.innerHTML = userCart.map(item => {
+
+computedSubtotal += item.price * item.qty;
+
+return `
+
+<div class="bg-white p-4 rounded-2xl border border-stone-100 shadow-sm flex gap-4 items-center">
+
+<img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded-xl bg-stone-50">
+
+<div class="flex-grow">
+
+<h4 class="font-bold text-stone-800 text-sm">${item.name}</h4>
+
+<p class="font-bold text-amber-700 text-xs mt-0.5">R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</p>
+
+</div>
+
+<div class="flex items-center gap-3 bg-stone-50 px-3 py-1.5 rounded-xl border border-stone-100 select-none">
+
+<button onclick="changeCartQty(${item.id}, -1)" class="text-stone-400 hover:text-stone-700 font-bold text-sm">-</button>
+
+<span class="font-semibold text-xs text-stone-700 w-4 text-center">${item.qty}</span>
+
+<button onclick="changeCartQty(${item.id}, 1)" class="text-stone-400 hover:text-stone-700 font-bold text-sm">+</button>
+
+</div>
+
+</div>
+
+`;
+
+}).join('');
+
+
+
+document.getElementById('summary-subtotal').innerText = `R$ ${computedSubtotal.toFixed(2).replace('.', ',')}`;
+
+document.getElementById('summary-total').innerText = `R$ ${(computedSubtotal + 3.00).toFixed(2).replace('.', ',')}`;
+
+lucide.createIcons();
+
+}
+
+
+
+function executeCheckout() {
+
+if (userCart.length === 0) return alert('Por favor, adicione pratos antes de finalizar.');
+
+userCart = [];
+
+updateCartState();
+
+
+
+const stamp = document.getElementById('live-timestamp');
+
+if (stamp) {
+
+const now = new Date();
+
+stamp.innerText = `Iniciado em: ${now.toLocaleDateString('pt-BR')} às ${now.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'})}`;
+
+}
+
+navigateTo('status');
+
+}
+
+
+
+window.addEventListener('DOMContentLoaded', () => {
+
+renderCatalog();
+
+renderStaticViews();
+
+updateCartState();
+
+});
+
+</script>
+
+</body>
+
+</html>
